@@ -1,0 +1,58 @@
+# =============================================================================
+# DWA Local Planner Parameters - FOLLOW THE GLOBAL PATH
+# =============================================================================
+#
+
+
+DWAPlannerROS:
+  # Robot Configuration
+  max_vel_x: 0.4            # Conservative speed
+  min_vel_x: 0.0            # Allow stopping
+  max_vel_y: 0.0            # Differential drive
+  min_vel_y: 0.0
+  
+  max_vel_theta: 1.0        # Rotation speed
+  min_vel_theta: 0.1
+  
+  # Acceleration limits
+  acc_lim_x: 1.5
+  acc_lim_y: 0.0
+  acc_lim_theta: 2.0
+  
+  # Goal Tolerance
+  xy_goal_tolerance: 0.5    # 50cm (we re-segment anyway)
+  yaw_goal_tolerance: 0.5
+  latch_xy_goal_tolerance: false
+  
+  # Forward Simulation
+  sim_time: 2.5             # Look ahead time
+  sim_granularity: 0.025
+  vx_samples: 20
+  vy_samples: 1
+  vtheta_samples: 40
+  
+  # =========================================================================
+  # TRAJECTORY SCORING - CRITICAL FOR SIDEWALK FOLLOWING
+  # =========================================================================
+
+  
+  # STICK TO THE SIDEWALK PATH
+  path_distance_bias: 48.0    # HIGH - follow global path strictly
+  
+  # Don't rush toward goal if it means leaving the path
+  goal_distance_bias: 20.0    # LOWER - path following > goal reaching
+  
+  # Avoid obstacles (depth-based)
+  occdist_scale: 0.3          # Moderate obstacle avoidance
+  
+  forward_point_distance: 0.5
+  stop_time_buffer: 0.3
+  scaling_speed: 0.25
+  max_scaling_factor: 0.2
+  
+  # Oscillation Prevention
+  oscillation_reset_dist: 0.15
+  
+  # Debug visualization
+  publish_traj_pc: true
+  publish_cost_grid_pc: true

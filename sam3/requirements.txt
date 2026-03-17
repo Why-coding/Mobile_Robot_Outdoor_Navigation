@@ -1,0 +1,21 @@
+numpy==1.24.2
+easydict
+pyyaml
+numba
+opencv-python
+scipy
+matplotlib
+Pillow
+typeguard<3.0
+einops
+decord
+pycocotools
+psutil
+pandas
+scikit-image
+scikit-learn
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch
+torchvision
+
+transformers==5.0.0rc1

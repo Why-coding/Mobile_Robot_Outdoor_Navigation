@@ -1,0 +1,75 @@
+version: '2.4'
+
+# =============================================================================
+# Docker Compose for Jackal Move Base Navigation
+# =============================================================================
+#
+# Usage:
+#   docker-compose -f docker-compose-movebase.yaml up -d
+#   docker-compose -f docker-compose-movebase.yaml logs -f
+#   docker-compose -f docker-compose-movebase.yaml down
+#
+# =============================================================================
+
+services:
+  # ROS Master
+  ros-master:
+    image: ros:noetic-ros-core
+    container_name: ros_master
+    command: roscore
+    network_mode: host
+    environment:
+      - ROS_MASTER_URI=http://localhost:11311
+
+  # Rosbridge WebSocket
+  rosbridge:
+    image: ros:noetic-ros-base
+    container_name: rosbridge
+    depends_on:
+      - ros-master
+    network_mode: host
+    environment:
+      - ROS_MASTER_URI=http://localhost:11311
+    command: >
+      bash -c "
+        sleep 3 &&
+        source /opt/ros/noetic/setup.bash &&
+        apt-get update && apt-get install -y -qq \
+          ros-noetic-rosbridge-server \
+          ros-noetic-tf2-msgs \
+          ros-noetic-tf2-ros \
+          ros-noetic-geometry-msgs \
+          ros-noetic-nav-msgs \
+          ros-noetic-sensor-msgs \
+          ros-noetic-move-base-msgs > /dev/null 2>&1 &&
+        source /opt/ros/noetic/setup.bash &&
+        roslaunch rosbridge_server rosbridge_websocket.launch port:=9090
+      "
+
+  # Move Base with proper launch file
+  move-base:
+    image: ros:noetic-robot
+    container_name: move_base
+    depends_on:
+      - ros-master
+      - rosbridge
+    network_mode: host
+    environment:
+      - ROS_MASTER_URI=http://localhost:11311
+    volumes:
+      - ../ros_config:/ros_config:ro
+    command: >
+      bash -c "
+        sleep 10 &&
+        source /opt/ros/noetic/setup.bash &&
+        apt-get update && 
+        apt-get install -y -qq \
+          ros-noetic-move-base \
+          ros-noetic-dwa-local-planner \
+          ros-noetic-navfn \
+          ros-noetic-tf2-ros \
+          ros-noetic-costmap-2d > /dev/null 2>&1 &&
+        source /opt/ros/noetic/setup.bash &&
+        echo 'Starting move_base with launch file...' &&
+        roslaunch /ros_config/move_base.launch
+      "

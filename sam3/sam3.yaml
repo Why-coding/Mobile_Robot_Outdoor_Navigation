@@ -1,0 +1,65 @@
+config_path: "/home/dd/Desktop/Google_API_Navigation/Codebase/sam3/ckpt/sam3"
+device: "cuda"
+eval_mode: True
+enable_segmentation: True
+load_from_HF: False
+enable_inst_interactivity: False
+max_query_num: 4
+# queries: ["sidewalk",
+#           "dirt or mud", "grass",
+#           "road", # "lane",
+# #          "vegetation", # "tree",
+# #          "curb", #"stair", "building",
+#           ]  # [      "car", "person", "bicyclist"]
+# color_map: [255, 255, 0,
+#             0, 255, 0,    50, 255, 50,  # 100, 255, 100,
+#             0, 0, 255,    # 50, 50, 255,
+# #            255, 0, 0,   # 255, 50, 50,
+# #            255, 100, 0,  #  255, 50, 0,   255, 100, 50
+# ]
+
+queries: [
+  "sidewalk",           # WHITE - Pedestrian walkways
+  "road",               # BLUE - Vehicle roadways  
+  "crosswalk",              # GREEN - crosswalk
+  # "tree",               # GREEN - Vegetation (same color)
+  # "dirt",               # YELLOW - Off-road/gravel
+  # "mud",
+  # "gravel",             # YELLOW - Off-road/gravel (same color)
+  # "car",                # RED - Obstacles
+  # "person",             # RED - Obstacles (same color)
+  # "pole",               # RED - Obstacles (same color)
+  # "fence",              # RED - Obstacles (same color)
+  # "building",
+  # "ice and snow",
+  "curb",               # black - Curbs/stairs
+  # "stairs",             # PURPLE - Curbs/stairs (same color)
+  # "sky",
+]
+
+# Color map: RGB values for each query (in order)
+# Each query gets 3 values: R, G, B
+color_map: [
+  255, 255, 255,    # sidewalk - WHITE
+  0, 0, 255,        # road - BLUE
+  0, 255, 0,        # crosswalk - green
+  # 0, 200, 0,        # tree - GREEN (slightly darker)
+  # 255, 255, 0,      # dirt - YELLOW
+  # 255,255,0,
+  # 255, 255, 0,      # gravel - YELLOW
+  # 255, 0, 0,        # car - RED
+  # 255, 0, 0,        # person - RED
+  # 255,0,0,
+  # 255,0,0,
+  # 255, 0, 0,        # pole - RED
+  # 255, 0, 0,        # fence - RED
+  0, 0, 0,      # curb - black
+  # 0, 0, 0,      # stairs - PURPLE
+  # 235, 206, 135,
+]
+
+
+
+max_dets_per_img: -1    # if this number is positive, the processor will return topk. For this demo we instead limit by confidence, see below
+detection_threshold: 0.5   # Only return confident detections
+segmentation_threshold: 0.5   # Only return confident detections

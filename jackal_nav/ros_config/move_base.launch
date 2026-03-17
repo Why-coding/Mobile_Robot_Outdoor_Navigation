@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!-- =============================================================================
+     Move Base Launch File
+     
+     Launches move_base with proper configuration for depth-based navigation
+     with semantic segmentation support.
+     
+     Costmap Layers:
+       Global Costmap:
+         1. static_layer    <- /semantic_costmap (SAM3 segmentation)
+         2. obstacle_layer  <- /depth_scan (real-time depth obstacles)
+         3. inflation_layer <- safety padding
+       
+       Local Costmap:
+         1. obstacle_layer  <- /depth_scan (real-time depth obstacles)
+         2. inflation_layer <- safety padding
+     
+     Usage (inside Docker):
+       roslaunch /ros_config/move_base.launch
+============================================================================= -->
+
+<launch>
+  <!-- Move Base Node -->
+  <node pkg="move_base" type="move_base" name="move_base" output="screen">
+    
+    <!-- Load move_base parameters -->
+    <rosparam file="/ros_config/move_base_params.yaml" command="load"/>
+    
+    <!-- Load global costmap parameters (includes static layer for semantic costmap) -->
+    <rosparam file="/ros_config/global_costmap_params.yaml" command="load"/>
+    
+    <!-- Load local costmap parameters -->
+    <rosparam file="/ros_config/local_costmap_params.yaml" command="load"/>
+    
+    <!-- Load DWA planner parameters -->
+    <rosparam file="/ros_config/dwa_local_planner_params.yaml" command="load"/>
+    
+  </node>
+</launch>
